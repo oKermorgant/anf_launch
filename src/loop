@@ -2,7 +2,12 @@
 
 import rclpy
 from rclpy.node import Node
-from turtlesim.srv import TeleportAbsolute, SetPen
+try:
+    from turtlesim.srv import TeleportAbsolute, SetPen
+except ModuleNotFoundError:
+    from turtlesim_msgs.srv import TeleportAbsolute, SetPen
+
+
 from math import cos, sin, atan2
 
 

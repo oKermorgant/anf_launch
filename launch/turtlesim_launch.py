@@ -27,6 +27,6 @@ def generate_launch_description():
             # manual control
             print(sl.find('anf_launch', 'Turtle.yaml'))
             sl.node('slider_publisher', 'slider_publisher',name='turtle1',
-                    arguments=[sl.find('anf_launch', 'Turtle.yaml')])
-
+                    arguments=[sl.find('anf_launch','Turtle.yaml')],
+                    remappings = {'cmd_vel_wrong': 'cmd_vel'})
     return sl.launch_description()
